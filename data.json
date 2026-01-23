@@ -1,0 +1,10 @@
+[
+  {
+    "id": 1,
+    "name": "Laptop Asus",
+    "url": "./assets/images/image (1).jpg",
+    "price": "245000000",
+    "description": "Lorem ipsum dolor sit amet consectetur adipisicing elitpariatur quos.",
+    "property" : {"color" : "black"}
+  }
+]
