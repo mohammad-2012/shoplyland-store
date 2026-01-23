@@ -37,26 +37,37 @@ h3 {
   background: white;
   border-radius: 16px;
   padding: 20px 40px;
-  margin: 0rem;
+  margin: 0 auto;
   display: flex;
   justify-content: space-between;
   align-items: center;
-  box-shadow: 0 8px 30px rgba(33, 151, 175, 0.227);
+  box-shadow: 0 9px 30px rgba(33, 151, 175, 0.559);
   position: fixed;
   top: 20px;
-  left: 50%;
-  transform: translateX(-50%);
+  left: 0;
+  right: 0;
+  transform: scale(1);
+  transition: all 0.4s ease;
   z-index: 1000;
-  margin-bottom: 2rem;
-  transition: all 0.3s ease;
 }
+
+@media (min-width: 1024px) {
+  #header.scrolled {
+    transform: scaleX(1);
+    top: 0;
+    padding: 15px 30px;
+    border-top-right-radius: 0;
+    border-top-left-radius: 0;
+  }
+}
+
 /* Tablet و پایین‌تر از دسکتاپ */
 @media (max-width: 1300px) {
   #header {
     left: 20px;
     right: 20px;
-    transform: none; 
-    width: auto;  
+    transform: none;
+    width: auto;
   }
 }
 
@@ -77,8 +88,6 @@ h3 {
     width: calc(100% - 20px);
   }
 }
-
-
 
 /* Logo Styling */
 .logo {
@@ -1043,3 +1052,16 @@ h3 {
   border-bottom-left-radius: 16px !important;
   border-top-left-radius: 16px !important;
 }
+
+/*  */
+.products-container {
+  padding: 1rem;
+  background: #2197afff;  
+  color: white;
+  border: 3px solid #F9C80E; 
+  border-radius: 18px;
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(320px, 1fr));
+  gap: 1.5rem;
+}
+
