@@ -4,37 +4,33 @@
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <title>Shoply Land</title>
-    <!-- Links -->
+
+    <!-- ================= Favicon ================= -->
     <link rel="icon" href="./assets/images/icon-site.png" type="image/png" />
-    <link
-      href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600&display=swap"
-      rel="stylesheet"
-    />
-    <link
-      href="https://fonts.googleapis.com/css2?family=Montserrat:wght@600;700&display=swap"
-      rel="stylesheet"
-    />
+    <!-- ================= Font Awesome ================= -->
     <link
       rel="stylesheet"
       href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css"
     />
-    <!-- <link rel="stylesheet" href="./assets/fontawesome/css/all-fonts.min.css" /> -->
-    <!-- Swiper CSS CDN -->
+
+    <!-- ================= Swiper CSS ================= -->
     <link
       rel="stylesheet"
       href="https://cdn.jsdelivr.net/npm/swiper@11/swiper-bundle.min.css"
     />
 
+    <!-- ================= Custom CSS ================= -->
     <link rel="stylesheet" href="./styles.css" />
   </head>
   <body>
-    <!-- Header Section -->
+    <!-- ================= Header ================= -->
     <header id="header">
       <h1 class="logo">
         <i class="logo-icon fas fa-shopping-cart"></i>
         <span class="logo-text">Shoply Land</span>
       </h1>
 
+      <!-- Navigation Menu -->
       <nav class="nav-menu" id="nav-menu">
         <ul class="nav-links">
           <li><a href="#home" class="link active">Home</a></li>
@@ -44,7 +40,8 @@
         </ul>
       </nav>
 
-      <div class="right-continaer">
+      <!-- Right Section: Hamburger + Cart -->
+      <div class="right-container">
         <!-- Hamburger Menu Button -->
         <button class="hamburger-menu" id="hamburger-menu">
           <span class="hamburger-line"></span>
@@ -52,6 +49,7 @@
           <span class="hamburger-line"></span>
         </button>
 
+        <!-- Cart Button + Product Count -->
         <div class="cart-buttons-container">
           <span class="total-product-text">0</span>
           <button class="cart-btn"></button>
@@ -59,10 +57,11 @@
       </div>
     </header>
 
+    <!-- ================= Main ================= -->
     <main id="main">
-      <div class="contanier">
+      <div class="container">
+        <!-- ================= Slider Section ================= -->
         <section class="main-slider-container">
-          <!-- Swiper -->
           <div class="swiper myMainSwiper">
             <div class="swiper-wrapper">
               <div class="swiper-slide">
@@ -81,16 +80,17 @@
                 <img src="./assets/images/image (2).png" alt="حراج ویژه" />
               </div>
             </div>
+
             <!-- Navigation buttons -->
             <div class="swiper-button-next"></div>
             <div class="swiper-button-prev"></div>
-            <!-- Pagination dots -->
-            <!-- <div class="swiper-pagination"></div> -->
+
             <!-- Scrollbar -->
             <div class="swiper-scrollbar"></div>
           </div>
         </section>
 
+        <!-- ================= Circle About Us ================= -->
         <section class="Circle-about-us">
           <div class="circle-div">
             <img
@@ -142,7 +142,7 @@
           </div>
         </section>
 
-     
+        <!-- ================= Amazing Offer ================= -->
         <section class="amazing-offer-div">
           <div class="the-main-part">
             <img
@@ -150,135 +150,199 @@
               alt="loading image..."
               class="amazing-offer-images"
             />
+
+            <!-- Countdown Timer -->
             <div class="amazing-proposal-time">
-              <!-- <span class="text-time day">00</span> : -->
               <span class="text-time hour">00</span> :
               <span class="text-time minutes">00</span> :
               <span class="text-time seconde">00</span>
             </div>
+
             <img
               src="./assets/images/amazing-offer/Amazing.svg"
               alt="loading image..."
             />
           </div>
 
-          <div
-            class="amazing-product-offer-div amazing-product-offer-frist-div"
-          >
+          <!-- Loading Section -->
+          <div class="loading-container show" id="amazing-offer-loader">
             <img
-              src="./assets/images/product.jpg"
-              alt="loading image..."
-              class="amazing-offer-product-photo"
+              src="./assets/loading.gif"
+              alt="Loading products..."
+              class="loading-element"
             />
-            <span class="product-name-amazing-offer"
-              >Lenovo 15.2-inch laptop</span
-            >
-            <div class="amazing-offer-product-price-section">
-              <span class="product-price-offered-amazing">23000000 $</span>
-              <apan class="amazing-offer-product-discount-percentage">19%</apan>
-            </div>
+            <p class="loading-text">Loading Products...</p>
           </div>
 
-          <div class="amazing-product-offer-div">
-            <img
-              src="./assets/images/product.jpg"
-              alt="loading image..."
-              class="amazing-offer-product-photo"
-            />
-            <span class="product-name-amazing-offer"
-              >Lenovo 15.2-inch laptop</span
-            >
-            <div class="amazing-offer-product-price-section">
-              <span class="product-price-offered-amazing">23000000 $</span>
-              <apan class="amazing-offer-product-discount-percentage">19%</apan>
-            </div>
-          </div>
-
-          <div class="amazing-product-offer-div">
-            <img
-              src="./assets/images/product.jpg"
-              alt="loading image..."
-              class="amazing-offer-product-photo"
-            />
-            <span class="product-name-amazing-offer"
-              >Lenovo 15.2-inch laptop</span
-            >
-            <div class="amazing-offer-product-price-section">
-              <span class="product-price-offered-amazing">23000000 $</span>
-              <apan class="amazing-offer-product-discount-percentage">19%</apan>
-            </div>
-          </div>
-
-          <div class="amazing-product-offer-div">
-            <img
-              src="./assets/images/product.jpg"
-              alt="loading image..."
-              class="amazing-offer-product-photo"
-            />
-            <span class="product-name-amazing-offer"
-              >Lenovo 15.2-inch laptop</span
-            >
-            <div class="amazing-offer-product-price-section">
-              <span class="product-price-offered-amazing">23000000 $</span>
-              <apan class="amazing-offer-product-discount-percentage">19%</apan>
-            </div>
-          </div>
-
-          <div class="amazing-product-offer-div">
-            <img
-              src="./assets/images/product.jpg"
-              alt="loading image..."
-              class="amazing-offer-product-photo"
-            />
-            <span class="product-name-amazing-offer"
-              >Lenovo 15.2-inch laptop</span
-            >
-            <div class="amazing-offer-product-price-section">
-              <span class="product-price-offered-amazing">23000000 $</span>
-              <apan class="amazing-offer-product-discount-percentage">19%</apan>
-            </div>
-          </div>
-
-          <div class="amazing-product-offer-div">
-            <img
-              src="./assets/images/product.jpg"
-              alt="loading image..."
-              class="amazing-offer-product-photo"
-            />
-            <span class="product-name-amazing-offer"
-              >Lenovo 15.2-inch laptop</span
-            >
-            <div class="amazing-offer-product-price-section">
-              <span class="product-price-offered-amazing">23000000 $</span>
-              <apan class="amazing-offer-product-discount-percentage">19%</apan>
-            </div>
-          </div>
-
-          <div class="amazing-product-offer-div amazing-product-offer-end-div">
-            <img
-              src="./assets/images/product.jpg"
-              alt="loading image..."
-              class="amazing-offer-product-photo"
-            />
-            <span class="product-name-amazing-offer"
-              >Lenovo 15.2-inch laptop</span
-            >
-            <div class="amazing-offer-product-price-section">
-              <span class="product-price-offered-amazing">23000000 $</span>
-              <apan class="amazing-offer-product-discount-percentage">19%</apan>
-            </div>
+          <!-- Products container -->
+          <div class="products-wrapper" id="amazing-offer-products">
+            <!-- Products will be loaded here -->
           </div>
         </section>
 
-        <section class="products-container">
-          
-        </section>
+        <!-- ================= Products Section ================= -->
+        <section class="products-section">
+          <!-- Section Title -->
+          <h2 class="section-title">Our Products</h2>
 
+          <!-- Products Layout -->
+          <div class="products-layout">
+            <!-- Filters Panel -->
+            <div class="filters-panel">
+              <!-- Header -->
+              <div class="filters-header">
+                <h3 class="filters-title">
+                  <i class="fas fa-filter"></i>
+                  Filters
+                </h3>
+                <button class="clear-filters-btn" id="clear-filters">
+                  <i class="fas fa-redo"></i>
+                  Clear All
+                </button>
+              </div>
+
+              <!-- Categories Filter -->
+              <div class="filter-section">
+                <h4 class="filter-title">
+                  <i class="fas fa-tags"></i>
+                  Categories
+                </h4>
+                <div class="categories-list" id="categories-list">
+                  <!-- Categories will be loaded here -->
+                </div>
+              </div>
+
+              <!-- Price Range Filter -->
+              <div class="filter-section">
+                <h4 class="filter-title">
+                  <i class="fas fa-dollar-sign"></i>
+                  Price Range
+                </h4>
+                <div class="price-filter">
+                  <div class="price-inputs">
+                    <div class="price-input">
+                      <label>Min</label>
+                      <input
+                        type="number"
+                        id="min-price"
+                        value="0"
+                        min="0"
+                        max="1000"
+                        class="min-max-filter-input"
+                      />
+                    </div>
+                    <div class="price-input">
+                      <label>Max</label>
+                      <input
+                        type="number"
+                        id="max-price"
+                        value="600"
+                        min="0"
+                        max="1000"
+                        class="min-max-filter-input"
+                      />
+                    </div>
+                  </div>
+                  <div class="price-slider">
+                    <input
+                      type="range"
+                      id="price-slider"
+                      min="0"
+                      max="1000"
+                      value="50"
+                      class="slider"
+                    />
+                    <div class="price-display">
+                      <span class="min-price-display">$ 50</span>
+                      <span class="max-price-display">$ 1000</span>
+                    </div>
+                  </div>
+                </div>
+              </div>
+
+              <!-- Rating Filter -->
+              <div class="filter-section">
+                <h4 class="filter-title">
+                  <i class="fas fa-star"></i>
+                  Rating
+                </h4>
+                <div class="rating-filters">
+                  <label class="rating-item">
+                    <input type="radio" name="rating" value="4" />
+                    <span class="stars">
+                      <i class="fas fa-star"></i>
+                      <i class="fas fa-star"></i>
+                      <i class="fas fa-star"></i>
+                      <i class="fas fa-star"></i>
+                      <i class="far fa-star"></i>
+                      <span class="rating-text">& Up</span>
+                    </span>
+                    <span class="rating-count">(45)</span>
+                  </label>
+                  <label class="rating-item">
+                    <input type="radio" name="rating" value="3" />
+                    <span class="stars">
+                      <i class="fas fa-star"></i>
+                      <i class="fas fa-star"></i>
+                      <i class="fas fa-star"></i>
+                      <i class="far fa-star"></i>
+                      <i class="far fa-star"></i>
+                      <span class="rating-text">& Up</span>
+                    </span>
+                    <span class="rating-count">(32)</span>
+                  </label>
+                  <label class="rating-item">
+                    <input type="radio" name="rating" value="2" />
+                    <span class="stars">
+                      <i class="fas fa-star"></i>
+                      <i class="fas fa-star"></i>
+                      <i class="far fa-star"></i>
+                      <i class="far fa-star"></i>
+                      <i class="far fa-star"></i>
+                      <span class="rating-text">& Up</span>
+                    </span>
+                    <span class="rating-count">(18)</span>
+                  </label>
+                  <label class="rating-item">
+                    <input type="radio" name="rating" value="1" />
+                    <span class="stars">
+                      <i class="fas fa-star"></i>
+                      <i class="far fa-star"></i>
+                      <i class="far fa-star"></i>
+                      <i class="far fa-star"></i>
+                      <i class="far fa-star"></i>
+                      <span class="rating-text">& Up</span>
+                    </span>
+                    <span class="rating-count">(8)</span>
+                  </label>
+                </div>
+              </div>
+
+              <!-- Apply Filters Button -->
+              <div class="apply-filters-container">
+                <button class="apply-filters-btn" id="apply-filters">
+                  <i class="fas fa-check"></i>
+                  Apply Filters
+                </button>
+                <div class="active-filters-count">
+                  <span id="active-filters">0</span> filters active
+                </div>
+              </div>
+            </div>
+
+            <!-- Products Grid -->
+            <div class="products-grid" id="products-grid">
+              <!-- Products will be loaded here -->
+            </div>
+          </div>
+        </section>
       </div>
     </main>
-    <!-- Script -->
-    <!-- Swiper JS CDN -->
+
+    <!-- ================= Scripts ================= -->
+    <!-- Swiper JS -->
     <script src="https://cdn.jsdelivr.net/npm/swiper@11/swiper-bundle.min.js"></script>
+    <!-- Custom JS -->
     <script src="./script.js"></script>
   </body>
 </html>
