@@ -1,79 +1,77 @@
 // ================= DOM Elements =================
+// ==================== DOM SELECTORS ====================
 
-// Main header element
+// Header & Logo
 const header = document.getElementById("header");
-
-// Logo container
 const logo = document.querySelector(".logo");
-
-// Logo icon element
 const logoIcon = document.querySelector(".logo-icon");
 
-// Mobile hamburger menu button
+// Navigation
 const hamburgerMenu = document.getElementById("hamburger-menu");
-
-// Navigation menu container
 const navMenu = document.getElementById("nav-menu");
+const navLinks = document.querySelectorAll(".link");
 
-// All navigation links
-const navLinks = document.querySelectorAll(".nav-links .link");
-
-// Shopping cart button
+// Cart
 const cartBtn = document.querySelector(".cart-btn");
+const homePageBtn = document.querySelector(".home-page-btn");
+const totalProductText = document.querySelector(".total-product-text");
 
-// Product counter text element
-const productCounter = document.querySelector(".total-product-text");
-
-// Amazing offer timer container
-const amazingProposalTime = document.querySelector(".amazing-proposal-time");
-
-// Timer text elements (hours, minutes, seconds)
-const textTime = document.querySelectorAll(".text-time");
-
-// Amazing offer main container
+// Amazing Offer Section
 const amazingOfferDiv = document.querySelector(".amazing-offer-div");
-
-// Images inside amazing offer section
+const amazingProposalTime = document.querySelector(".amazing-proposal-time");
+const textTime = document.querySelectorAll(".text-time");
 const amazingOfferImages = document.querySelectorAll(".amazing-offer-div img");
-
-// Loading spinner element
-const loadingElement = document.querySelector(".loading-container");
-
-// Container for amazing offer products
 const amazingOfferProductsContainer = document.querySelector(
-  "#amazing-offer-products"
+  "#amazing-offer-products",
 );
-// Main static part inside amazing offer container
 const mainPart = amazingOfferDiv.querySelector(".the-main-part");
 
-// Stock boxes elements
-const stockBoxes = document.querySelectorAll(".stock-box");
-
-// Body element
-const body = document.body;
-
-// Products grid container
+// Products & Inventory
 const productsGrid = document.querySelector(".products-grid");
-
-// Inventory status element
+const stockBoxes = document.querySelectorAll(".stock-box");
 const inventoryStatus = document.querySelector("inventory-status");
 
-// Clear filters button
+// Filters
 const clearFiltersBtn = document.querySelector("#clear-filters");
-
-// Categories list container
 const categoriesList = document.querySelector(".categories-list");
-
-// Single category item template
 const categoryItem = document.querySelector(".category-item");
 
+// Price Filter
 const minPriceForFilter = document.querySelector("#minPriceForFilter");
 const maxPriceForFilter = document.querySelector("#max-price");
 const minMaxFilterInput = document.querySelectorAll(".min-max-filter-input");
-
 const priceSlider = document.querySelector("#price-slider");
 const minPriceDisplay = document.querySelector(".min-price-display");
 const MaxPriceDisplay = document.querySelector(".max-price-display");
+
+// Rating Filter
+const ratingInput = document.querySelectorAll(".rating-input");
+
+// UI Elements
+const loadingElement = document.querySelector(".loading-container");
+const body = document.body;
+
+const contactAbout = document.getElementById("contact-about");
+
+const homePageContainer = document.querySelector(".container");
+const shoppingCart = document.querySelector(".shopping-cart");
+const productShoppingCartSection = document.querySelector(
+  ".product-shopping-cart-section",
+);
+const grandTotal = document.querySelector(".grand-total");
+const checkoutBtn = document.querySelector(".checkout-btn");
+
+// Show basket cart
+cartBtn.addEventListener("click", (e) => {
+  homePageContainer.classList.remove("active");
+  shoppingCart.classList.add("active");
+});
+
+// Show products list
+homePageBtn.addEventListener("click", () => {
+  shoppingCart.classList.remove("active");
+  homePageContainer.classList.add("active");
+});
 
 // ================= Header Scroll Effect =================
 // Add "scrolled" class to header when page is scrolled down
@@ -107,10 +105,29 @@ hamburgerMenu.addEventListener("click", () => {
 // ================= Close Menu When Clicking a Link =================
 
 navLinks.forEach((link) => {
-  link.addEventListener("click", () => {
+  link.addEventListener("click", (e) => {
+    e.preventDefault();
+
+    const extraSpace = 20;
+    let href = e.target.getAttribute("href").slice(1);
+    const targetsection = document.getElementById(href);
+    const headerheight = parseInt(window.getComputedStyle(header).height);
+
+    navLinks.forEach((links) => {
+      links.classList.remove("active");
+    });
+    e.target.classList.add("active");
+
     hamburgerMenu.classList.remove("active");
     navMenu.classList.remove("active");
     body.style.overflow = "auto";
+
+    if (targetsection) {
+      window.scrollTo({
+        top: targetsection.offsetTop - headerheight - extraSpace,
+        behavior: "smooth",
+      });
+    }
   });
 });
 
@@ -138,7 +155,7 @@ const counter = () => {
 
   // Update UI
   textTime.forEach(
-    (timeEl, index) => (timeEl.innerHTML = formatNumber(values[index]))
+    (timeEl, index) => (timeEl.innerHTML = formatNumber(values[index])),
   );
 };
 
@@ -208,6 +225,7 @@ const swiper = new Swiper(".myMainSwiper", {
 });
 
 // ================= Fetch Products From API =================
+let cartData = JSON.parse(localStorage.getItem("cart")) || [];
 let dataFromFetch = [];
 
 const getProduct = async () => {
@@ -408,15 +426,24 @@ const showProductInProductsContainer = (products) => {
           <span class="rating-value">${rating}/5</span>
         </div>
         <div class="add-to-cart-overlay">
-          <button class="add-to-cart-btn">
-            <div class="btn-content">
+          <button class="add-to-cart-btn" data-id='${id}'>
+            <div class="btn-content" >
               <i class="fas fa-shopping-cart btn-icon"></i>
-              <span class="btn-text">Add to Cart</span>
+              <span class="btn-text" >Add to Cart</span>
             </div>
           </button>
         </div>
       </div>
     `;
+
+    const addToCartBtn = productCard.querySelector(".add-to-cart-btn");
+    addToCartBtn.addEventListener("click", (e) => {
+      const btnId = parseInt(e.target.dataset.id);
+      const selectedProduct = dataFromFetch.find(
+        (product) => product.id === btnId,
+      );
+      addToCart(selectedProduct);
+    });
 
     productsGrid.appendChild(productCard);
   });
@@ -453,7 +480,7 @@ const showCategoryItemForFilterProducts = (productsData) => {
     addedCategories.push(category_name);
 
     const count = products.filter(
-      (item) => item.category_name === category_name
+      (item) => item.category_name === category_name,
     ).length;
 
     const categoryItem = document.createElement("label");
@@ -477,7 +504,7 @@ const showCategoryItemForFilterProducts = (productsData) => {
 // ================= Filter Products By Category =================
 function filterProductsByCategory(e) {
   const categoryInputs = document.querySelectorAll(
-    '.category-item input[type="checkbox"]'
+    '.category-item input[type="checkbox"]',
   );
   categoryInputs.forEach((input) => {
     input.checked = false;
@@ -492,7 +519,7 @@ function filterProductsByCategory(e) {
   }
 
   const filteredProducts = dataFromFetch.filter(
-    (item) => item.category_name === categoryName
+    (item) => item.category_name === categoryName,
   );
 
   showProductInProductsContainer({ data: filteredProducts });
@@ -546,4 +573,281 @@ priceSlider.addEventListener("input", (e) => {
   showProductInProductsContainer({ data: dataFilter });
 });
 
+ratingInput.forEach((input) => {
+  input.addEventListener("change", (e) => {
+    const satr = e.target.value;
+    const filteredData = dataFromFetch.filter((item) => {
+      return Math.floor(item.rating) <= satr;
+    });
+    showProductInProductsContainer({ data: filteredData });
+  });
+});
+
+// JavaScript for chat button functionality
+const chatButton = document.getElementById("chatButton");
+const contactDropdown = document.getElementById("contactDropdown");
+const closeBtn = document.getElementById("closeBtn");
+const copyButtons = document.querySelectorAll(".copy-btn");
+
+// Toggle dropdown
+chatButton.addEventListener("click", () => {
+  contactDropdown.classList.toggle("active");
+});
+
+// Close dropdown
+closeBtn.addEventListener("click", () => {
+  contactDropdown.classList.remove("active");
+});
+
+// Close when clicking outside
+document.addEventListener("click", (e) => {
+  if (!chatButton.contains(e.target) && !contactDropdown.contains(e.target)) {
+    contactDropdown.classList.remove("active");
+  }
+});
+
+// Copy phone number functionality
+copyButtons.forEach((button) => {
+  button.addEventListener("click", (e) => {
+    e.stopPropagation();
+    const phoneNumber = button.getAttribute("data-number");
+
+    // Copy to clipboard
+    navigator.clipboard
+      .writeText(phoneNumber)
+      .then(() => {
+        // Show success animation
+        const originalHTML = button.innerHTML;
+        button.classList.add("copied");
+        button.innerHTML = '<i class="fas fa-check"></i>';
+
+        // Revert after 2 seconds
+        setTimeout(() => {
+          button.classList.remove("copied");
+          button.innerHTML = originalHTML;
+        }, 2000);
+
+        // Optional notification
+        showNotification("Phone number copied to clipboard!");
+      })
+      .catch((err) => {
+        console.error("Failed to copy: ", err);
+      });
+  });
+});
+
+// Optional notification function
+function showNotification(message) {
+  const notification = document.createElement("div");
+  notification.className = "copy-notification";
+  notification.textContent = message;
+  notification.style.cssText = `
+    position: fixed;
+    bottom: 100px;
+    right: 30px;
+    background: #25d366;
+    color: white;
+    padding: 12px 20px;
+    border-radius: 8px;
+    box-shadow: 0 4px 15px rgba(0,0,0,0.2);
+    z-index: 10000;
+    animation: slideIn 0.3s ease;
+  `;
+
+  document.body.appendChild(notification);
+
+  setTimeout(() => {
+    notification.style.animation = "slideOut 0.3s ease";
+    setTimeout(() => {
+      document.body.removeChild(notification);
+    }, 300);
+  }, 3000);
+}
+
+// Add to CSS for notification animation
+const style = document.createElement("style");
+style.textContent = `
+  @keyframes slideIn {
+    from {
+      opacity: 0;
+      transform: translateX(100px);
+    }
+    to {
+      opacity: 1;
+      transform: translateX(0);
+    }
+  }
+  
+  @keyframes slideOut {
+    from {
+      opacity: 1;
+      transform: translateX(0);
+    }
+    to {
+      opacity: 0;
+      transform: translateX(100px);
+    }
+  }
+`;
+document.head.appendChild(style);
+
+const addToCart = (product) => {
+  const cartItem = cartData.find((item) => item.id === product.id);
+
+  if (!cartItem) {
+    cartData.push({ ...product, quantity: 1 });
+  } else {
+    cartItem.quantity++;
+  }
+  // save cart items in local storage
+  saveProductIntoLocalStorage();
+  // Render basket cart
+  renderCart();
+};
+
+const renderCart = () => {
+  productShoppingCartSection.innerHTML = "";
+  if (cartData.length !== 0) {
+    cartData.forEach((product) => {
+      const {
+        quantity,
+        id,
+        images,
+        name,
+        price = 0,
+        sale_price = 0,
+        stock = 0,
+        rating = 0,
+      } = product;
+      const finalPrice =
+        (sale_price > 0 ? sale_price : price) * product.quantity;
+
+      const cartItem = document.createElement("div");
+      cartItem.className = `cart-item`;
+      cartItem.setAttribute("id", id);
+
+      cartItem.innerHTML = `
+            <div class="item-image">
+              <img src="${images}" alt="${name}" />
+              <div class="image-overlay"></div>
+            </div>
+
+            <div class="item-details">
+              <div class="product-info">
+                <h3 class="product-name">${name}</h3>
+                <div class="product-specs">
+                  <span class="spec">The Best Qualities</span>
+                  <span class="spec">The Best Price</span>
+                  <span class="spec">The Most Peautiful Products</span>
+                </div>
+                <div class="stock-status">
+                  <i class="fas fa-check-circle"></i>
+                  <span>${stock > 0 ? "In Stock" : "Out of Stock"} • Free shipping</span>
+                </div>
+              </div>
+
+              <div class="item-controls">
+                <div class="quantity-control">
+                  <button class="qty-btn decrease-btn">−</button>
+                  <div class="qty-display">${quantity}</div>
+                  <button class="qty-btn increase-btn">+</button>
+                </div>
+
+                <div class="price-section">
+                  <div class="current-price">$${sale_price > 0 ? sale_price : price}</div>
+                  <div class="original-price">$${sale_price > 0 ? `${price}` : ""}</div>
+                </div>
+
+                <button class="remove-btn">
+                  <i class="fas fa-trash"></i>
+                  Remove
+                </button>
+              </div>
+            </div>
+
+            <div class="item-total">
+              <div class="total-label">Item total</div>
+      <div class="total-price">$${finalPrice.toFixed(2)}</div>
+
+            </div>
+            `;
+
+      const increaseBtn = cartItem.querySelector(".increase-btn");
+      const decreaseBtn = cartItem.querySelector(".decrease-btn");
+      const removeBtn = cartItem.querySelector(".remove-btn");
+
+      increaseBtn.addEventListener("click", () => {
+        product.quantity++;
+        saveProductIntoLocalStorage();
+        renderCart();
+      });
+
+      decreaseBtn.addEventListener("click", () => {
+        if (product.quantity > 1) {
+          product.quantity--;
+        }
+        saveProductIntoLocalStorage();
+        renderCart();
+      });
+
+      removeBtn.addEventListener("click", () => {
+        cartData = cartData.filter((item) => item.id !== product.id);
+        saveProductIntoLocalStorage();
+        renderCart();
+      });
+
+      productShoppingCartSection.appendChild(cartItem);
+    });
+  } else {
+    productShoppingCartSection.innerHTML = `  
+     <div class="empty-cart-message">
+                <div class="cart-icon">
+                    <i class="fas fa-shopping-cart"></i>
+                    <i class="fas fa-ban overlay-icon"></i>
+                </div>
+                <h1>Your Shopping Cart is Empty</h1>
+                <p>It looks like you haven't added any items to your cart yet.</p>
+                <p class="suggestion">Browse our products and discover something you'll love!</p>
+                <a href="#" class="back-to-shop-btn">
+                    <i class="fas fa-arrow-left"></i>
+                    Continue Shopping
+                </a>
+            </div>`;
+
+    const backToShopBtn =
+      productShoppingCartSection.querySelector(".back-to-shop-btn");
+    backToShopBtn.addEventListener("click", (e) => {
+      e.preventDefault();
+      homePageBtn.click();
+    });
+  }
+
+  const totalQty = cartData.reduce((sum, item) => sum + item.quantity, 0);
+  totalProductText.textContent = totalQty;
+
+  grandTotal.textContent = cartData
+    .reduce((total, item) => total + item.quantity * item.price, 0)
+    .toFixed(2);
+};
+
+checkoutBtn.addEventListener("click", (e) => {
+  if (cartData.length > 0) {
+    Swal.fire({
+      position: "top-end",
+      icon: "success",
+      title: "Your work has been saved",
+      showConfirmButton: false,
+      timer: 1000,
+    });
+  } else {
+    Swal.fire("Your shopping cart is empty. Add your products first.");
+    homePageBtn.click();
+  }
+});
+
+const saveProductIntoLocalStorage = () => {
+  localStorage.setItem("cart", JSON.stringify(cartData));
+};
+
+renderCart();
 getProduct();

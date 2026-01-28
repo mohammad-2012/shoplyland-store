@@ -1,4 +1,4 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="en">
   <head>
     <meta charset="UTF-8" />
@@ -12,31 +12,35 @@
       rel="stylesheet"
       href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css"
     />
-
     <!-- ================= Swiper CSS ================= -->
     <link
       rel="stylesheet"
       href="https://cdn.jsdelivr.net/npm/swiper@11/swiper-bundle.min.css"
     />
-
+    <!-- ================= Sweet Alert 2 ================= -->
+    <link
+      rel="stylesheet"
+      href="https://cdn.jsdelivr.net/npm/sweetalert2@11/dist/sweetalert2.min.css"
+    />
     <!-- ================= Custom CSS ================= -->
     <link rel="stylesheet" href="./styles.css" />
   </head>
   <body>
     <!-- ================= Header ================= -->
     <header id="header">
-      <h1 class="logo">
-        <i class="logo-icon fas fa-shopping-cart"></i>
-        <span class="logo-text">Shoply Land</span>
-      </h1>
-
+      <button class="home-page-btn">
+        <h1 class="logo">
+          <i class="logo-icon fas fa-shopping-cart"></i>
+          <span class="logo-text">Shoply Land</span>
+        </h1>
+      </button>
       <!-- Navigation Menu -->
       <nav class="nav-menu" id="nav-menu">
         <ul class="nav-links">
           <li><a href="#home" class="link active">Home</a></li>
           <li><a href="#shop" class="link">Shop</a></li>
-          <li><a href="#about" class="link">About</a></li>
-          <li><a href="#contact" class="link">Contact</a></li>
+          <li><a href="#contact-about" class="link">Contact</a></li>
+          <li><a href="#contact-about" class="link">About</a></li>
         </ul>
       </nav>
 
@@ -59,7 +63,7 @@
 
     <!-- ================= Main ================= -->
     <main id="main">
-      <div class="container">
+      <div class="container active" id="product-container-page">
         <!-- ================= Slider Section ================= -->
         <section class="main-slider-container">
           <div class="swiper myMainSwiper">
@@ -181,7 +185,7 @@
         </section>
 
         <!-- ================= Products Section ================= -->
-        <section class="products-section">
+        <section class="products-section" id="shop">
           <!-- Section Title -->
           <h2 class="section-title">Our Products</h2>
 
@@ -268,64 +272,69 @@
                 </h4>
                 <div class="rating-filters">
                   <label class="rating-item">
-                    <input type="radio" name="rating" value="4" />
+                    <input
+                      type="radio"
+                      name="rating"
+                      value="4"
+                      class="rating-input"
+                    />
                     <span class="stars">
                       <i class="fas fa-star"></i>
                       <i class="fas fa-star"></i>
                       <i class="fas fa-star"></i>
                       <i class="fas fa-star"></i>
                       <i class="far fa-star"></i>
-                      <span class="rating-text">& Up</span>
+                      <span class="rating-text">& and Less</span>
                     </span>
-                    <span class="rating-count">(45)</span>
                   </label>
                   <label class="rating-item">
-                    <input type="radio" name="rating" value="3" />
+                    <input
+                      type="radio"
+                      name="rating"
+                      value="3"
+                      class="rating-input"
+                    />
                     <span class="stars">
                       <i class="fas fa-star"></i>
                       <i class="fas fa-star"></i>
                       <i class="fas fa-star"></i>
                       <i class="far fa-star"></i>
                       <i class="far fa-star"></i>
-                      <span class="rating-text">& Up</span>
+                      <span class="rating-text">& and Less</span>
                     </span>
-                    <span class="rating-count">(32)</span>
                   </label>
                   <label class="rating-item">
-                    <input type="radio" name="rating" value="2" />
+                    <input
+                      type="radio"
+                      name="rating"
+                      value="2"
+                      class="rating-input"
+                    />
                     <span class="stars">
                       <i class="fas fa-star"></i>
                       <i class="fas fa-star"></i>
                       <i class="far fa-star"></i>
                       <i class="far fa-star"></i>
                       <i class="far fa-star"></i>
-                      <span class="rating-text">& Up</span>
+                      <span class="rating-text">& and Less</span>
                     </span>
-                    <span class="rating-count">(18)</span>
                   </label>
                   <label class="rating-item">
-                    <input type="radio" name="rating" value="1" />
+                    <input
+                      type="radio"
+                      name="rating"
+                      value="1"
+                      class="rating-input"
+                    />
                     <span class="stars">
                       <i class="fas fa-star"></i>
                       <i class="far fa-star"></i>
                       <i class="far fa-star"></i>
                       <i class="far fa-star"></i>
                       <i class="far fa-star"></i>
-                      <span class="rating-text">& Up</span>
+                      <span class="rating-text">& and Less</span>
                     </span>
-                    <span class="rating-count">(8)</span>
                   </label>
-                </div>
-              </div>
-
-              <!-- Apply Filters Button -->
-              <div class="apply-filters-container">
-                <button class="apply-filters-btn" id="apply-filters">
-                  <i class="fas fa-check"></i>
-                  Apply Filters
-                </button>
-                <div class="active-filters-count">
-                  <span id="active-filters">0</span> filters active
                 </div>
               </div>
             </div>
@@ -336,12 +345,437 @@
             </div>
           </div>
         </section>
+
+        <!-- ================= Contact Section ================= -->
+        <section id="contact-about" class="contact-section">
+          <div class="contact-wrapper">
+            <div class="contact-header">
+              <h2 class="section-title">About Us & Get In Touch</h2>
+              <p class="section-subtitle">
+                Learn our story or reach out for any inquiries
+              </p>
+            </div>
+
+            <div class="contact-content">
+              <div class="contact-info">
+                <div class="contact-card">
+                  <div class="contact-icon">
+                    <i class="fas fa-map-marker-alt"></i>
+                  </div>
+                  <div class="contact-details">
+                    <h3>Our Store Location</h3>
+                    <p>123 Shopping Street, Digital City</p>
+                    <p>Tehran, Iran</p>
+                    <a href="#" class="map-link">
+                      <i class="fas fa-directions"></i>
+                      Get Directions
+                    </a>
+                  </div>
+                </div>
+
+                <div class="contact-card">
+                  <div class="contact-icon">
+                    <i class="fas fa-clock"></i>
+                  </div>
+                  <div class="contact-details">
+                    <h3>Business Hours</h3>
+                    <p><strong>Monday - Friday:</strong> 9:00 AM - 10:00 PM</p>
+                    <p>
+                      <strong>Saturday - Sunday:</strong> 10:00 AM - 8:00 PM
+                    </p>
+                    <p><strong>Holidays:</strong> 11:00 AM - 6:00 PM</p>
+                  </div>
+                </div>
+
+                <div class="contact-card">
+                  <div class="contact-icon">
+                    <i class="fas fa-headset"></i>
+                  </div>
+                  <div class="contact-details">
+                    <h3>Contact Info</h3>
+                    <p><i class="fas fa-phone"></i> +98 21 1234 5678</p>
+                    <p><i class="fas fa-envelope"></i> info@shoplyland.com</p>
+                    <p><i class="fab fa-whatsapp"></i> +98 912 345 6789</p>
+                  </div>
+                </div>
+              </div>
+
+              <div class="contact-map">
+                <div class="map-container">
+                  <iframe
+                    src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3239.049806632617!2d51.38814331526885!3d35.68919738019205!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x3f8e00491ff3dcd9%3A0xf0b3697c567024bc!2sTehran%2C%20Tehran%20Province%2C%20Iran!5e0!3m2!1sen!2s!4v1641234567890!5m2!1sen!2s"
+                    width="100%"
+                    height="100%"
+                    style="border: 0"
+                    allowfullscreen=""
+                    loading="lazy"
+                    title="Our Location on Google Maps"
+                    class="google-map"
+                  >
+                  </iframe>
+                </div>
+                <div class="contact-social">
+                  <div class="social-icons">
+                    <a href="#" class="social-btn instagram">
+                      <i class="fab fa-instagram"></i>
+                    </a>
+                    <a href="#" class="social-btn telegram">
+                      <i class="fab fa-telegram"></i>
+                    </a>
+                    <a href="#" class="social-btn whatsapp">
+                      <i class="fab fa-whatsapp"></i>
+                    </a>
+                    <a href="#" class="social-btn email">
+                      <i class="fas fa-envelope"></i>
+                    </a>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </section>
+      </div>
+
+      <div class="shopping-cart">
+        <!-- سمت چپ - محصولات -->
+        <div class="cart-items">
+          <div class="cart-header">
+            <h1>Shopping Cart</h1>
+          </div>
+
+          <div class="product-shopping-cart-section">
+            <!-- Cart Products -->
+          </div>
+        </div>
+
+        <div class="order-summary">
+          <div class="summary-card">
+            <h2>Order Summary</h2>
+
+            <div class="summary-details">
+              <div class="detail-row">
+                <span>Estimated tax</span>
+                <span>$34.40</span>
+              </div>
+
+              <div class="total-row">
+                <span>Total</span>
+                <span class="grand-total">$ 0</span>
+              </div>
+            </div>
+
+            <button class="checkout-btn">
+              <i class="fas fa-lock"></i>
+              Proceed to Checkout
+            </button>
+
+            <div class="payment-methods">
+              <i class="fab fa-cc-visa"></i>
+              <i class="fab fa-cc-mastercard"></i>
+              <i class="fab fa-cc-amex"></i>
+              <i class="fab fa-cc-paypal"></i>
+              <i class="fab fa-apple-pay"></i>
+            </div>
+
+            <div class="security-info">
+              <div class="security-item">
+                <i class="fas fa-shield-alt"></i>
+                <span>Secure checkout</span>
+              </div>
+              <div class="security-item">
+                <i class="fas fa-sync-alt"></i>
+                <span>30-day returns</span>
+              </div>
+            </div>
+
+            <div class="shipping-info">
+              <h4>Delivery estimate</h4>
+              <div class="shipping-estimate">
+                <i class="fas fa-shipping-fast"></i>
+                <div>
+                  <strong>2-3 business days</strong>
+                  <p>Free standard shipping</p>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
       </div>
     </main>
+
+    <!-- ================= Footer ================= -->
+    <footer id="footer" class="modern-footer">
+      <div class="footer-top">
+        <div class="footer-wave">
+          <i class="fas fa-wave-square"></i>
+        </div>
+      </div>
+
+      <div class="footer-container">
+        <!-- Logo & About -->
+        <div class="footer-section about-section">
+          <div class="footer-logo">
+            <i class="footer-icon fas fa-shopping-bag"></i>
+            <span class="footer-brand">Shoply Land</span>
+          </div>
+          <p class="footer-description">
+            Premium online shopping experience with top-quality products, fast
+            delivery, and excellent customer service. Your satisfaction is our
+            priority.
+          </p>
+          <div class="social-links">
+            <a href="#" class="social-link" title="Instagram">
+              <i class="fab fa-instagram"></i>
+              <span class="social-tooltip">Instagram</span>
+            </a>
+            <a href="#" class="social-link" title="Telegram">
+              <i class="fab fa-telegram"></i>
+              <span class="social-tooltip">Telegram</span>
+            </a>
+            <a href="#" class="social-link" title="WhatsApp">
+              <i class="fab fa-whatsapp"></i>
+              <span class="social-tooltip">WhatsApp</span>
+            </a>
+            <a href="#" class="social-link" title="Twitter">
+              <i class="fab fa-twitter"></i>
+              <span class="social-tooltip">Twitter</span>
+            </a>
+            <a href="#" class="social-link" title="YouTube">
+              <i class="fab fa-youtube"></i>
+              <span class="social-tooltip">YouTube</span>
+            </a>
+          </div>
+        </div>
+
+        <!-- Quick Links -->
+        <div class="footer-section links-section">
+          <h3 class="footer-title">Quick Links</h3>
+          <ul class="footer-links">
+            <li>
+              <a href="#home"><i class="fas fa-chevron-right"></i> Home</a>
+            </li>
+            <li>
+              <a href="#shop"><i class="fas fa-chevron-right"></i> Shop</a>
+            </li>
+            <li>
+              <a href="#categories"
+                ><i class="fas fa-chevron-right"></i> Categories</a
+              >
+            </li>
+            <li>
+              <a href="#new"
+                ><i class="fas fa-chevron-right"></i> New Arrivals</a
+              >
+            </li>
+            <li>
+              <a href="#bestsellers"
+                ><i class="fas fa-chevron-right"></i> Best Sellers</a
+              >
+            </li>
+            <li>
+              <a href="#deals"
+                ><i class="fas fa-chevron-right"></i> Hot Deals</a
+              >
+            </li>
+          </ul>
+        </div>
+
+        <!-- Categories -->
+        <div class="footer-section categories-section">
+          <h3 class="footer-title">Popular Categories</h3>
+          <ul class="footer-categories">
+            <li>
+              <a href="#electronics"
+                ><i class="fas fa-mobile-alt"></i> Electronics</a
+              >
+            </li>
+            <li>
+              <a href="#fashion"><i class="fas fa-tshirt"></i> Fashion</a>
+            </li>
+            <li>
+              <a href="#home"><i class="fas fa-home"></i> Home & Garden</a>
+            </li>
+            <li>
+              <a href="#beauty"><i class="fas fa-spa"></i> Beauty & Health</a>
+            </li>
+            <li>
+              <a href="#sports"
+                ><i class="fas fa-dumbbell"></i> Sports & Fitness</a
+              >
+            </li>
+            <li>
+              <a href="#books"
+                ><i class="fas fa-book"></i> Books & Stationery</a
+              >
+            </li>
+          </ul>
+        </div>
+
+        <!-- Contact & Newsletter -->
+        <div class="footer-section contact-section">
+          <h3 class="footer-title">Contact & Newsletter</h3>
+          <div class="contact-info">
+            <div class="contact-item">
+              <i class="fas fa-map-marker-alt"></i>
+              <span>123 Shopping Street, Digital City</span>
+            </div>
+            <div class="contact-item">
+              <i class="fas fa-phone"></i>
+              <span>+1 (234) 567-8900</span>
+            </div>
+            <div class="contact-item">
+              <i class="fas fa-envelope"></i>
+              <span>info@shoplyland.com</span>
+            </div>
+          </div>
+
+          <div class="newsletter">
+            <h4>Subscribe for Offers</h4>
+            <p>Get 15% off your first order!</p>
+            <div class="newsletter-form">
+              <input
+                type="email"
+                placeholder="Your Email Address"
+                class="newsletter-input"
+              />
+              <button class="newsletter-btn">
+                <i class="fas fa-paper-plane"></i>
+              </button>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Payment Methods -->
+      <div class="payment-section">
+        <h4 class="payment-title">We Accept</h4>
+        <div class="payment-methods">
+          <i class="fab fa-cc-visa payment-icon" title="Visa"></i>
+          <i class="fab fa-cc-mastercard payment-icon" title="Mastercard"></i>
+          <i class="fab fa-cc-paypal payment-icon" title="PayPal"></i>
+          <i class="fab fa-cc-apple-pay payment-icon" title="Apple Pay"></i>
+          <i class="fab fa-cc-amazon-pay payment-icon" title="Amazon Pay"></i>
+          <i class="fas fa-money-bill-wave payment-icon" title="Cash"></i>
+        </div>
+      </div>
+
+      <!-- Bottom Bar -->
+      <div class="footer-bottom">
+        <div class="footer-bottom-content">
+          <div class="copyright">
+            <i class="far fa-copyright"></i>
+            <span>2024 Shoply Land. All rights reserved.</span>
+          </div>
+
+          <div class="footer-legal">
+            <a href="#privacy">Privacy Policy</a>
+            <span class="divider">|</span>
+            <a href="#terms">Terms of Service</a>
+            <span class="divider">|</span>
+            <a href="#return">Return Policy</a>
+            <span class="divider">|</span>
+            <a href="#shipping">Shipping Info</a>
+          </div>
+
+          <div class="back-to-top">
+            <a href="#" class="back-top-btn">
+              <i class="fas fa-arrow-up"></i>
+              <span>Back to Top</span>
+            </a>
+          </div>
+        </div>
+      </div>
+
+      <!-- Live Chat -->
+      <div class="live-chat">
+        <button class="chat-btn" id="chatButton">
+          <i class="fas fa-comments"></i>
+          <span class="chat-text">Need Help?</span>
+          <span class="chat-notification">Live</span>
+        </button>
+
+        <div class="contact-dropdown" id="contactDropdown">
+          <div class="contact-header">
+            <h3><i class="fas fa-phone-alt"></i> Contact Us</h3>
+            <button class="close-btn" id="closeBtn">
+              <i class="fas fa-times"></i>
+            </button>
+          </div>
+
+          <div class="contact-items">
+            <!-- Technical Support -->
+            <div class="contact-item">
+              <div class="contact-icon"><i class="fas fa-headset"></i></div>
+              <div class="contact-info">
+                <span class="contact-label">Technical Support</span>
+                <span class="contact-value">+98 912 123 4567</span>
+              </div>
+              <button class="copy-btn" data-number="+989121234567">
+                <i class="far fa-copy"></i>
+              </button>
+            </div>
+
+            <!-- Sales & Orders -->
+            <div class="contact-item">
+              <div class="contact-icon">
+                <i class="fas fa-shopping-cart"></i>
+              </div>
+              <div class="contact-info">
+                <span class="contact-label">Sales & Orders</span>
+                <span class="contact-value">+98 935 987 6543</span>
+              </div>
+              <button class="copy-btn" data-number="+989359876543">
+                <i class="far fa-copy"></i>
+              </button>
+            </div>
+
+            <!-- WhatsApp -->
+            <div class="contact-item">
+              <div class="contact-icon"><i class="fab fa-whatsapp"></i></div>
+              <div class="contact-info">
+                <span class="contact-label">WhatsApp Business</span>
+                <span class="contact-value">+98 912 555 7788</span>
+              </div>
+              <button class="copy-btn" data-number="+989125557788">
+                <i class="far fa-copy"></i>
+              </button>
+            </div>
+
+            <!-- Telegram -->
+            <div class="contact-item">
+              <div class="contact-icon"><i class="fab fa-telegram"></i></div>
+              <div class="contact-info">
+                <span class="contact-label">Telegram Channel</span>
+                <span class="contact-value">@ourcompany_support</span>
+              </div>
+              <button class="copy-btn" data-value="@ourcompany_support">
+                <i class="far fa-copy"></i>
+              </button>
+            </div>
+
+            <!-- Direct Links -->
+            <div class="contact-buttons">
+              <a href="tel:+989121234567" class="call-btn">
+                <i class="fas fa-phone"></i> Call Now
+              </a>
+              <a
+                href="https://wa.me/989121234567"
+                class="whatsapp-btn"
+                target="_blank"
+              >
+                <i class="fab fa-whatsapp"></i> WhatsApp
+              </a>
+            </div>
+          </div>
+        </div>
+      </div>
+    </footer>
 
     <!-- ================= Scripts ================= -->
     <!-- Swiper JS -->
     <script src="https://cdn.jsdelivr.net/npm/swiper@11/swiper-bundle.min.js"></script>
+    <!-- Sweet Alert JS -->
+    <script src="https://cdn.jsdelivr.net/npm/sweetalert2@11"></script>
     <!-- Custom JS -->
     <script src="./script.js"></script>
   </body>
