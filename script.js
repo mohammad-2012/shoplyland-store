@@ -32,7 +32,6 @@ const stockBoxes = document.querySelectorAll(".stock-box");
 const inventoryStatus = document.querySelector("inventory-status");
 
 // Filters
-const clearFiltersBtn = document.querySelector("#clear-filters");
 const categoriesList = document.querySelector(".categories-list");
 const categoryItem = document.querySelector(".category-item");
 
@@ -61,16 +60,31 @@ const productShoppingCartSection = document.querySelector(
 const grandTotal = document.querySelector(".grand-total");
 const checkoutBtn = document.querySelector(".checkout-btn");
 
+const chatButton = document.getElementById("chatButton");
+const contactDropdown = document.querySelector(".contact-dropdown");
+const closeBtn = document.getElementById("closeBtn");
+const copyButtons = document.querySelectorAll(".copy-btn");
+
 // Show basket cart
 cartBtn.addEventListener("click", (e) => {
   homePageContainer.classList.remove("active");
   shoppingCart.classList.add("active");
+
+  window.scrollTo({
+    top: 0,
+    behavior: "smooth",
+  });
 });
 
 // Show products list
 homePageBtn.addEventListener("click", () => {
   shoppingCart.classList.remove("active");
   homePageContainer.classList.add("active");
+
+  window.scrollTo({
+    top: 0,
+    behavior: "smooth",
+  });
 });
 
 // ================= Header Scroll Effect =================
@@ -583,12 +597,6 @@ ratingInput.forEach((input) => {
   });
 });
 
-// JavaScript for chat button functionality
-const chatButton = document.getElementById("chatButton");
-const contactDropdown = document.getElementById("contactDropdown");
-const closeBtn = document.getElementById("closeBtn");
-const copyButtons = document.querySelectorAll(".copy-btn");
-
 // Toggle dropdown
 chatButton.addEventListener("click", () => {
   contactDropdown.classList.toggle("active");
@@ -830,7 +838,7 @@ const renderCart = () => {
     .toFixed(2);
 };
 
-checkoutBtn.addEventListener("click", (e) => {
+checkoutBtn.addEventListener("click", () => {
   if (cartData.length > 0) {
     Swal.fire({
       position: "top-end",
@@ -839,6 +847,9 @@ checkoutBtn.addEventListener("click", (e) => {
       showConfirmButton: false,
       timer: 1000,
     });
+    cartData = [];
+    renderCart();
+    saveCartToLocalStorage();
   } else {
     Swal.fire("Your shopping cart is empty. Add your products first.");
     homePageBtn.click();
